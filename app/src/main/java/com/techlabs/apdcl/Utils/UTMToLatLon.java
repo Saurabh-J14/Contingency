@@ -69,11 +69,6 @@ public class UTMToLatLon {
         double latitude = Math.toDegrees(lat);
         double longitude = lonOrigin + Math.toDegrees(lon);
 
-        Log.e("UTM_DEBUG",
-                "E=" + easting +
-                        " N=" + northing +
-                        " → LAT=" + latitude +
-                        " LON=" + longitude);
         return new GeoPoint(latitude, longitude);
     }
 

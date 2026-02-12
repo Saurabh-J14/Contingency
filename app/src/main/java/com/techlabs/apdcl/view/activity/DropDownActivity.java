@@ -6,7 +6,6 @@ import android.content.Intent;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Bundle;
-import android.os.Environment;
 import android.text.Editable;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
@@ -52,12 +51,9 @@ import com.techlabs.apdcl.models.dashboard.DatabaseModel;
 import com.techlabs.apdcl.models.dashboard.NetworkIDModel;
 import com.techlabs.apdcl.retrofit.ApiInterface;
 import com.techlabs.apdcl.retrofit.RetrofitClient;
-import com.techlabs.apdcl.view.fragment.DashboardFragment;
 
-import org.json.JSONArray;
 import org.json.JSONObject;
 
-import java.io.File;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -132,7 +128,7 @@ public class DropDownActivity extends AppCompatActivity {
         }
 
         binding.swipeRefreshLayout.setColorSchemeResources(R.color.blue, R.color.fuse_color);
-        /*binding.swipeRefreshLayout.setOnRefreshListener(() -> {
+        binding.swipeRefreshLayout.setOnRefreshListener(() -> {
             getRefresh();
             getReset();
             if (ResponseDataUtils.checkInternetConnectionAndInternetAccess(DropDownActivity.this)) {
@@ -142,7 +138,7 @@ public class DropDownActivity extends AppCompatActivity {
                 binding.swipeRefreshLayout.setRefreshing(false);
                 showNoInternetDialog();
             }
-        });*/
+        });
 
         adapter = new ArrayAdapter<>(this, R.layout.custom_spinner, spinDb);
         binding.databaseSpin.setAdapter(adapter);
@@ -190,7 +186,7 @@ public class DropDownActivity extends AppCompatActivity {
         });*/
 
         binding.loadNetworkBtn.setOnClickListener(v -> {
-            fetchNetworkData();
+            getNetworkData();
         });
 
         binding.projectSpin.setOnItemClickListener((parent, view, position, id) -> {
@@ -335,7 +331,7 @@ public class DropDownActivity extends AppCompatActivity {
 
     }
 
-    private void fetchNetworkData() {
+    private void getNetworkData() {
 
         List<String> selectedItems = rvAdapter.getSelectedItems();
 
@@ -393,56 +389,6 @@ public class DropDownActivity extends AppCompatActivity {
             }
         });
     }
-
-    /*private void fetchNetworkData() {
-
-        JsonObject req = new JsonObject();
-        req.addProperty("date", "2026-01-27");
-        req.addProperty("sxst", "2026-01-27_11-35-55.sxst");
-
-        ApiInterface apiInterface = RetrofitClient.getClient().create(ApiInterface.class);
-
-        apiInterface.getContingencyNetwork(req)
-                .enqueue(new Callback<JsonObject>() {
-
-                    @Override
-                    public void onResponse(Call<JsonObject> call, Response<JsonObject> response) {
-
-                        if (response.isSuccessful() && response.body() != null) {
-
-                            try {
-
-                                JsonObject outputBlock =
-                                        response.body().getAsJsonObject("output");
-
-                                JSONObject jsonObject = new JSONObject();
-                                jsonObject.put("output",
-                                        new JSONObject(outputBlock.toString()));
-
-                                JsonHolder.networkJson = jsonObject;
-
-                                startActivity(new Intent(
-                                        DropDownActivity.this,
-                                        MapActivity.class
-                                ));
-
-                            } catch (Exception e) {
-                                Log.e("CYME_DEBUG",
-                                        "ERROR PARSING: " + e.getMessage());
-                            }
-                        }
-                    }
-
-                    @Override
-                    public void onFailure(Call<JsonObject> call, Throwable t) {
-                        Toast.makeText(
-                                DropDownActivity.this,
-                                t.getMessage(),
-                                Toast.LENGTH_SHORT
-                        ).show();
-                    }
-                });
-    }*/
 
     private void getProjectList() {
         binding.itemLayout.setVisibility(View.GONE);

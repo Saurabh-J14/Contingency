@@ -349,7 +349,6 @@ public class MapActivity extends AppCompatActivity implements SearchView.OnQuery
         binding.map.getOverlayManager().getTilesOverlay().setLoadingLineColor(Color.TRANSPARENT);
         binding.map.getController().setZoom(14);
         mc = (MapController) binding.map.getController();
-//        center = new GeoPoint(19.075344279459458, 72.87758981236598);
         mc.animateTo(center);
         mc.setZoom(18);
         binding.map.invalidate();
@@ -4586,18 +4585,6 @@ public class MapActivity extends AppCompatActivity implements SearchView.OnQuery
                         isTopology = true;
                     }
                 }
-
-                /*if (!bboxes.isEmpty()) {
-                    BoundingBox dataBounds = new BoundingBox(bboxes.get(0).getLatNorth(), bboxes.get(0).getLonEast(),
-                            bboxes.get(0).getLatSouth(), bboxes.get(0).getLonWest());
-
-                    binding.map.setScrollableAreaLimitDouble(dataBounds.increaseByScale(3.0f));
-                    binding.map.zoomToBoundingBox(dataBounds.increaseByScale(1.2f), true);
-                    binding.map.setMinZoomLevel(10.0);
-                    binding.map.setMaxZoomLevel(29.0);
-
-                    binding.map.invalidate();
-                }*/
 
                 if (sourcePoint != null) {
                     binding.map.getController().setZoom(16.0);
